@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Квартира 75,88 м²</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Manrope:wght@600;700&display=swap">
+<style>
+/* Раскладка: одна колонка-альбом, как у комплекта чертежей. Листы идут по порядку работ, под каждым листом экспликация. */
+:root{
+  --bg:#f2f4f3; --surface:#ffffff; --ink:#1b2321; --muted:#5a6763; --line:#d4dad7;
+  --accent:#1c6a55; --accent-soft:#dcece6; --warn:#a9481f; --warn-soft:#f6e3d8;
+  --wall:#27302d; --bear:#8f2d2d; --floor:#fbfaf6; --wet:#deedef; --shaft:#c9cfcc;
+  --furn:#ebe5d8; --furn-line:#6c6557; --win:#6fa9c4; --rug:#e3ead9;
+  --display:"Manrope","Segoe UI",Arial,sans-serif; --text:"Golos Text","Segoe UI",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#131817; --surface:#1b2220; --ink:#e7ecea; --muted:#9ba8a4; --line:#303b38;
+  --accent:#62c2a6; --accent-soft:#1d3a32; --warn:#e58f66; --warn-soft:#3d271c;
+  --wall:#cdd5d2; --bear:#e58080; --floor:#222a28; --wet:#1e3539; --shaft:#39423f;
+  --furn:#3b403b; --furn-line:#b0ae9f; --win:#72b4d0; --rug:#2a352b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#131817; --surface:#1b2220; --ink:#e7ecea; --muted:#9ba8a4; --line:#303b38;
+  --accent:#62c2a6; --accent-soft:#1d3a32; --warn:#e58f66; --warn-soft:#3d271c;
+  --wall:#cdd5d2; --bear:#e58080; --floor:#222a28; --wet:#1e3539; --shaft:#39423f;
+  --furn:#3b403b; --furn-line:#b0ae9f; --win:#72b4d0; --rug:#2a352b; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--text);font-size:16px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 72px}
+.wrap{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:56px}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;line-height:1.2}
+h1{font-size:clamp(28px,4.4vw,40px);font-weight:700;letter-spacing:-.01em}
+h2{font-size:24px;font-weight:700}
+h3{font-size:16px;font-weight:700}
+p{margin:0;max-width:68ch}
+.muted{color:var(--muted)}
+.head{display:flex;flex-direction:column;gap:16px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:24px;margin-top:8px}
+.fact b{display:block;font-family:var(--display);font-size:28px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.15}
+.fact span{color:var(--muted);font-size:14px}
+section{display:flex;flex-direction:column;gap:20px}
+.sheet{background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow-x:auto}
+.sheet svg{display:block;width:100%;min-width:860px;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--muted)}
+.legend i{display:inline-block;width:22px;height:10px;margin-right:6px;vertical-align:middle;border-radius:1px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:28px 40px}
+.cols>div{display:flex;flex-direction:column;gap:8px;min-width:0}
+ul,ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.spec li{display:grid;grid-template-columns:28px 1fr;gap:8px;font-size:15px}
+.spec li b{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
+.plain li{padding-left:18px;position:relative;max-width:68ch}
+.plain li::before{content:"";position:absolute;left:2px;top:.68em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);font-size:15px}
+th{font-weight:600;color:var(--muted);font-size:14px}
+td.n,th.n{text-align:right;padding-right:24px}
+tr.sum td{font-weight:600;border-bottom:0}
+.up{color:var(--accent);font-weight:600}.down{color:var(--warn);font-weight:600}
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px}
+.sw div{display:flex;flex-direction:column;gap:6px;font-size:14px}
+.sw i{display:block;height:64px;border-radius:4px;border:1px solid var(--line)}
+.sw b{font-weight:600}
+.note{border-left:3px solid var(--warn);padding:4px 0 4px 16px;display:flex;flex-direction:column;gap:8px}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px 20px}
+.shots figure{margin:0;display:flex;flex-direction:column;gap:8px;min-width:0}
+.shots figure.wide{grid-column:1/-1}
+.shots img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:6px;background:var(--line)}
+.shots figcaption{font-size:14px;color:var(--muted);max-width:68ch}
+.shots figcaption b{color:var(--ink);font-weight:600}
+/* чертёж */
+svg text{font-family:var(--text);fill:var(--ink)}
+.wall{fill:var(--wall)}.bear{fill:var(--bear)}.new{fill:var(--accent)}
+.demo{fill:var(--warn-soft);stroke:var(--warn);stroke-width:2;stroke-dasharray:7 5}
+.floor{fill:var(--floor)}.wet{fill:var(--wet)}.shaft{fill:var(--shaft)}.store{fill:var(--accent-soft)}
+.gap{fill:var(--floor)}.door{fill:none;stroke:var(--muted);stroke-width:1.6}
+.slide{stroke:var(--accent);stroke-width:4;fill:none}
+.win{fill:var(--surface);stroke:var(--win);stroke-width:2.5}.winl{stroke:var(--win);stroke-width:2}
+.furn{fill:var(--furn);stroke:var(--furn-line);stroke-width:1.5}.furn2{fill:none;stroke:var(--furn-line);stroke-width:1.3}
+.rug{fill:var(--rug)}.plant{fill:var(--accent);opacity:.55}
+.zone{fill:var(--warn);opacity:.2}.zone-l{fill:var(--warn)}
+.rn{font-size:17px;font-weight:600}.ra{font-size:15px;fill:var(--muted)}
+.num circle{fill:var(--surface);stroke:var(--accent);stroke-width:1.6}.num text{font-size:13px;font-weight:600;fill:var(--accent)}
+.dim{font-size:13px;fill:var(--muted)}.badge text{fill:var(--surface);font-size:14px;font-weight:600}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<header class="head">
+  <h1>Квартира 75,88 м²: половина коридоров стала гардеробной и вторым санузлом</h1>
+  <p>Комнат столько же: кухня-гостиная и две спальни. Несущие стены, стояки и окна на месте. Прихожая сжата до входной зоны, а её проходная часть отдана гардеробной-постирочной и душевой при спальне. Лоджия присоединена ко второй спальне и стала рабочим местом.</p>
+  <div class="facts">
+    <div class="fact"><b>12,2 → 5,6 м²</b><span>проходы: прихожая, коридор и тамбур</span></div>
+    <div class="fact"><b>+3,3 м²</b><span>гардеробная-постирочная, раньше её не было</span></div>
+    <div class="fact"><b>2,46 → 5,4 м²</b><span>второй санузел, теперь с душем и входом из спальни</span></div>
+    <div class="fact"><b>13,1 + 3,9 м²</b><span>вторая спальня вместе с лоджией, 17,3 м²</span></div>
+  </div>
+</header>
+
+<section>
+  <h2>Лист 1. Как было</h2>
+  <div class="sheet" id="p1"></div>
+  <div class="legend"><span><i style="background:var(--bear)"></i>несущие стены и пилоны</span><span><i style="background:var(--wall)"></i>перегородки</span><span><i style="background:var(--warn);opacity:.35"></i>площадь, которая только пропускает людей</span></div>
+  <div class="cols">
+    <div><h3>А. Прихожая 11,33 м²</h3><p>Это 15 % квартиры. Мебель встаёт только в нишу у входа, остальное занято проходом к пяти дверям.</p></div>
+    <div><h3>Б. Коридор к спальням</h3><p>2,6 м² ради двух дверей в конце и двери санузла.</p></div>
+    <div><h3>В. Карман в спальне</h3><p>Вход в нижнюю спальню съедает почти метр на метр, комната из-за него Г-образная.</p></div>
+    <div><h3>Хранить негде</h3><p>Нет ни кладовой, ни места под стиральную и сушильную машины, кроме ванной.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Лист 2. Что сносим и что строим</h2>
+  <div class="sheet" id="p2"></div>
+  <div class="legend"><span><i style="background:var(--accent)"></i>новые перегородки и заложенные проёмы</span><span><i style="background:var(--warn-soft);outline:1px dashed var(--warn)"></i>демонтаж</span><span><i style="background:var(--bear)"></i>несущие, не трогаем</span></div>
+  <div class="cols">
+    <div><h3>Демонтаж</h3><ul class="plain">
+      <li>Нижняя стенка гостевого санузла, 2,2 м.</li>
+      <li>Три новых проёма в перегородках: из гостиной в тамбур, из тамбура в каждую спальню.</li>
+      <li>Окно и дверь на лоджию вместе с подоконной частью стены, проём 1,65 м.</li>
+    </ul></div>
+    <div><h3>Возведение</h3><ul class="plain">
+      <li>Перегородка между прихожей и гардеробной, 2,5 м, с раздвижной дверью.</li>
+      <li>Перегородка между гардеробной и санузлом, 1,15 м.</li>
+      <li>Стенка тамбура со стороны нижней спальни, 0,95 м.</li>
+      <li>Лоджия: тёплое остекление, утепление пола, стен и потолка, электрический тёплый пол.</li>
+      <li>Закладывается старая дверь нижней спальни. Старый проём верхней спальни остаётся и становится дверью в санузел.</li>
+    </ul></div>
+    <div><h3>Мокрые зоны</h3><ul class="plain">
+      <li>Ванная 5 м² и кухня остаются у своих стояков.</li>
+      <li>Санузел растёт вниз, на место коридора. Под ним у соседей тоже коридор, жилых комнат под мокрой зоной нет.</li>
+      <li>Стиральная машина подключается через стену от нового санузла.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section>
+  <h2>Лист 3. План с мебелью</h2>
+  <div class="sheet" id="p3"></div>
+  <div class="cols">
+    <div><h3>Кухня-гостиная, 27,1 м²</h3><ol class="spec">
+      <li><b>1</b><span>Три колонны по 60 см: холодильник, духовой шкаф с микроволновой печью, кладовая для продуктов</span></li>
+      <li><b>2</b><span>Рабочая линия 2,85 м: мойка у стояка, посудомоечная машина, варочная панель</span></li>
+      <li><b>3</b><span>Стол 180 × 85 см на шестерых, у окна</span></li>
+      <li><b>4</b><span>Скамья с ящиками под подоконником, 220 см</span></li>
+      <li><b>5</b><span>Три стула</span></li>
+      <li><b>6</b><span>Диван 240 см спинкой к столовой</span></li>
+      <li><b>7</b><span>Журнальный стол, диаметр 70 см</span></li>
+      <li><b>8</b><span>Тумба 200 см и телевизор на пилоне, 2,3 м от глаз</span></li>
+      <li><b>9</b><span>Кресло у окна</span></li>
+      <li><b>10</b><span>Стеллаж глубиной 30 см вдоль прохода к спальням</span></li>
+    </ol></div>
+    <div><h3>Прихожая, 4,8 м², и гардеробная, 3,3 м²</h3><ol class="spec">
+      <li><b>11</b><span>Банкетка с крючками и обувницей, 120 см</span></li>
+      <li><b>12</b><span>Зеркало в рост и узкая консоль</span></li>
+      <li><b>13</b><span>Штанги и полки на всю стену, 1,85 м: верхняя одежда, чемоданы, сезонное</span></li>
+      <li><b>14</b><span>Стиральная и сушильная машины в колонне</span></li>
+      <li><b>15</b><span>Плоский шкаф 20 см: пылесос, гладильная доска, бытовая химия</span></li>
+    </ol>
+    <h3>Санузел при спальне, 5,4 м²</h3><ol class="spec">
+      <li><b>16</b><span>Душ 90 × 120 см за стеклом, трап в полу</span></li>
+      <li><b>17</b><span>Подвесной унитаз на инсталляции у стояка</span></li>
+      <li><b>18</b><span>Тумба с раковиной 140 см и зеркалом во всю ширину</span></li>
+    </ol></div>
+    <div><h3>Спальня хозяев, 13,95 м²</h3><ol class="spec">
+      <li><b>19</b><span>Кровать 180 × 200 см изголовьем к глухой стене</span></li>
+      <li><b>20</b><span>Две тумбы 45 см</span></li>
+      <li><b>21</b><span>Шкаф 140 см у входа в санузел</span></li>
+      <li><b>22</b><span>Шкаф-купе 260 см, до изножья 75 см</span></li>
+    </ol>
+    <h3>Вторая спальня с лоджией, 17,3 м²</h3><ol class="spec">
+      <li><b>23</b><span>Кровать 160 × 200 см</span></li>
+      <li><b>24</b><span>Тумба</span></li>
+      <li><b>25</b><span>Шкаф 240 см вдоль пилона</span></li>
+      <li><b>26</b><span>Комод 140 × 45 см под окном</span></li>
+      <li><b>27</b><span>Рабочий стол 120 × 60 см во всю ширину бывшей лоджии</span></li>
+      <li><b>28</b><span>Кресло для чтения и растения у окна лоджии</span></li>
+    </ol></div>
+    <div>
+    <h3>Ванная, 5,0 м²</h3><ol class="spec">
+      <li><b>29</b><span>Ванна 170 см</span></li>
+      <li><b>30</b><span>Тумба с раковиной 70 см</span></li>
+      <li><b>31</b><span>Унитаз</span></li>
+      <li><b>32</b><span>Пенал и полотенцесушитель на месте стиральной машины</span></li>
+    </ol></div>
+  </div>
+</section>
+
+<section>
+  <h2>Как выглядит гостиная</h2>
+  <div class="shots">
+    <figure class="wide"><img src="viz/gostinaya-divan.jpg" width="1280" height="720" alt="Гостиная: серо-бежевый диван, дубовая тумба с телевизором на стене, зелёное кресло у окна с тюлем"><figcaption><b>Гостиная.</b> Диван стоит спинкой к кухне, напротив тумба с телевизором, у окна кресло для чтения.</figcaption></figure>
+  </div>
+  <p class="muted">Кадр собран нейросетью по объёмной схеме квартиры. Планировка и расстановка в нём точные, а модели мебели, декор и вид из окна условные.</p>
+</section>
+
+<section>
+  <h2>Площади до и после</h2>
+  <div class="tbl"><table>
+    <tr><th>Помещение</th><th class="n">Было, м²</th><th class="n">Стало, м²</th><th>Что изменилось</th></tr>
+    <tr><td>Кухня-гостиная</td><td class="n">27,12</td><td class="n">27,1</td><td>Кухня собрана в угол, у окна столовая</td></tr>
+    <tr><td>Спальня хозяев</td><td class="n">13,95</td><td class="n">13,95</td><td>Свой санузел</td></tr>
+    <tr><td>Вторая спальня с лоджией</td><td class="n">14,05</td><td class="n"><span class="up">17,3</span></td><td>Прямоугольник 3,8 × 3,35 м без кармана, плюс лоджия и проём</td></tr>
+    <tr><td>Ванная</td><td class="n">5,00</td><td class="n">5,0</td><td>Без стиральной машины</td></tr>
+    <tr><td>Второй санузел</td><td class="n">2,46</td><td class="n"><span class="up">5,4</span></td><td>Душ, вход из спальни</td></tr>
+    <tr><td>Гардеробная-постирочная</td><td class="n">нет</td><td class="n"><span class="up">3,3</span></td><td>Новое помещение</td></tr>
+    <tr><td>Прихожая с коридором</td><td class="n">11,33</td><td class="n"><span class="down">4,8</span></td><td>Только входная зона</td></tr>
+    <tr><td>Тамбур спален</td><td class="n">0,9</td><td class="n">0,8</td><td>Был карманом внутри спальни</td></tr>
+    <tr><td>Лоджия, с коэффициентом 0,5</td><td class="n">1,96</td><td class="n">—</td><td>Вошла в спальню</td></tr>
+    <tr class="sum"><td>Итого</td><td class="n">75,88</td><td class="n">77,6</td><td>Утеплённая лоджия считается полностью, а не наполовину. 0,45 м² уходит под новые перегородки</td></tr>
+  </table></div>
+  <div class="note">
+    <p><b>Цена решения.</b> В спальни теперь идут через гостиную: вдоль стены со стеллажом, 2,5 м, потом тамбур. Этот проход занимает около 2,3 м² гостиной. Чистый выигрыш после вычета — примерно 4,3 м² помещений, которые работают.</p>
+    <p>Если спальни должны открываться только из коридора, остаётся мягкий вариант: коридор не трогать, а в нише у входа сделать шкаф. Он прибавляет 1,8 м² хранения и больше ничего.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Материалы и цвет</h2>
+  <p>Спокойная база и одно цветное пятно на кухне. Квартира смотрит окнами в две стороны, поэтому стены светлые, а дерево тёплое, чтобы не уходить в больничный белый.</p>
+  <div class="sw">
+    <div><i style="background:#eeebe4"></i><b>Стены</b><span class="muted">Матовая краска, тёплый белый, во всех комнатах</span></div>
+    <div><i style="background:#c2a17a"></i><b>Пол</b><span class="muted">Инженерная доска, дуб натуральный, без порогов от прихожей до спален</span></div>
+    <div><i style="background:#7d8f7f"></i><b>Кухня</b><span class="muted">Матовые фасады серо-зелёные, колонны в цвет стен</span></div>
+    <div><i style="background:#d9d3c7"></i><b>Столешница и фартук</b><span class="muted">Кварц светлый с мелкой крошкой</span></div>
+    <div><i style="background:#b9b1a3"></i><b>Санузлы</b><span class="muted">Керамогранит 60 × 120 под известняк, один формат на пол и стены</span></div>
+    <div><i style="background:#34383a"></i><b>Металл</b><span class="muted">Графит: смесители, ручки, профиль раздвижных дверей</span></div>
+  </div>
+  <div class="cols">
+    <div><h3>Двери</h3><ul class="plain">
+      <li>Из прихожей в гостиную — раздвижная стеклянная перегородка: свет доходит до входа, запахи кухни остаются в гостиной.</li>
+      <li>В гардеробную — раздвижная в цвет стены.</li>
+      <li>В спальни — скрытые короба, полотно 80 см, с уплотнителем для тишины.</li>
+    </ul></div>
+    <div><h3>Свет</h3><ul class="plain">
+      <li>Кухня: линейная подсветка столешницы и трек над рабочей линией.</li>
+      <li>Столовая: подвес над столом на высоте 75 см от столешницы.</li>
+      <li>Гостиная: трек вдоль стеллажа, торшер у кресла, без люстры по центру.</li>
+      <li>Спальни: бра у изголовья с отдельными выключателями, проходной выключатель у двери и у кровати.</li>
+      <li>Гардеробная и тамбур: свет от датчика движения.</li>
+    </ul></div>
+    <div><h3>Розетки и вода</h3><ul class="plain">
+      <li>Кухня: отдельные линии на духовой шкаф, варочную панель и посудомоечную машину.</li>
+      <li>Гардеробная: две розетки с защитой от влаги, слив и кран с защитой от протечки.</li>
+      <li>Лоджия: электрический тёплый пол и две розетки под рабочее место. Батарею центрального отопления на лоджию не выносим, это запрещено.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section>
+  <h2>Что проверить до начала работ</h2>
+  <ul class="plain">
+    <li>Размеры сняты с картинки и подогнаны по площадям из плана, точность около 10 см. Перед заказом мебели нужен обмер.</li>
+    <li>Несущими приняты элементы, закрашенные на плане застройщика красным. Это подтверждается техпаспортом или у застройщика.</li>
+    <li>Перенос проёмов, расширение санузла и присоединение лоджии требуют проекта и согласования.</li>
+    <li>Стена между спальней и лоджией на плане застройщика не несущая. Если по техпаспорту она окажется несущей или подоконную часть разбирать не разрешат, снимаются только окно и дверь, а подоконник становится столешницей.</li>
+    <li>Плита принята электрической. Если в доме газ, раздвижная перегородка между прихожей и гостиной обязательна, а варочная панель остаётся у стояка.</li>
+    <li>Уклон слива душа считается от стояка: до него 1,3 м, подиум не нужен.</li>
+  </ul>
+</section>
+</div>
+
+<script>
+(function(){
+var R=function(x,y,w,h,c,rx){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" class="'+c+'"'+(rx?' rx="'+rx+'"':'')+'/>'};
+var P=function(pts,c){return '<polygon points="'+pts+'" class="'+c+'"/>'};
+var C=function(x,y,r,c){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" class="'+c+'"/>'};
+var L=function(a,b,c,d,k){return '<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" class="'+k+'"/>'};
+function door(hx,hy,cx,cy,ox,oy){var r=Math.round(Math.hypot(cx-hx,cy-hy));
+  var s=((ox-hx)*(cy-hy)-(oy-hy)*(cx-hx))>0?1:0;
+  return '<path class="door" d="M'+hx+' '+hy+'L'+ox+' '+oy+'A'+r+' '+r+' 0 0 '+s+' '+cx+' '+cy+'"/>'}
+function lbl(x,y,n,a,rot){var t=rot?' transform="rotate(-90 '+x+' '+y+')"':'';
+  return '<g'+t+'><text x="'+x+'" y="'+y+'" text-anchor="middle" class="rn">'+n+'</text>'+(a?'<text x="'+x+'" y="'+(y+20)+'" text-anchor="middle" class="ra">'+a+'</text>':'')+'</g>'}
+function num(x,y,n){return '<g class="num"><circle cx="'+x+'" cy="'+y+'" r="12"/><text x="'+x+'" y="'+(y+4.5)+'" text-anchor="middle">'+n+'</text></g>'}
+function badge(x,y,t){return '<g class="badge"><circle cx="'+x+'" cy="'+y+'" r="14" class="zone-l"/><text x="'+x+'" y="'+(y+5)+'" text-anchor="middle">'+t+'</text></g>'}
+var foot=P('-20,-20 520,-20 520,35 1180,35 1180,760 -20,760','wall');
+var bear=R(-20,-20,20,140,'bear')+R(-20,612,20,148,'bear')+R(370,30,200,20,'bear')+R(1120,35,60,15,'bear')+R(1027,390,153,20,'bear')+R(620,465,25,295,'bear')+R(250,740,122,20,'bear')+R(978,740,202,20,'bear');
+function wins(noLog){var s='';[[45,205],[372,208],[700,213]].forEach(function(w){s+=R(w[0],741,w[1],18,'win')+L(w[0],750,w[0]+w[1],750,'winl')});
+  [[110,207],[425,305]].forEach(function(w){s+=R(1161,w[0],18,w[1],'win')+L(1170,w[0],1170,w[0]+w[1],'winl')});
+  if(!noLog)s+=R(1026,425,13,95,'win');return s}
+var common=R(0,0,200,250,'wet')+R(0,250,200,50,'shaft')+R(750,50,410,340,'floor')+R(1040,410,120,330,'floor')+R(0,310,620,430,'floor');
+var entry=R(240,-20,90,20,'gap')+door(240,0,330,0,240,90);
+var bathd=R(200,90,10,70,'gap')+door(210,90,210,160,280,90);
+var logd=R(1025,520,15,70,'gap')+door(1025,590,1025,520,955,590);
+function open(a){return '<svg viewBox="-45 -45 1250 830" role="img" aria-label="'+a+'">'}
+
+/* Лист 1 */
+var s=open('План квартиры до перепланировки')+foot+common
+ +P('210,0 370,0 370,50 510,50 510,185 740,185 740,300 210,300','floor')+R(520,55,220,120,'wet')
+ +P('645,310 740,310 740,400 1025,400 1025,740 645,740','floor')+bear
+ +R(210,185,530,115,'zone')+R(645,310,95,90,'zone')
+ +entry+bathd+R(250,300,120,10,'gap')+door(250,310,310,310,250,370)+door(370,310,310,310,370,370)
+ +R(535,175,75,10,'gap')+door(535,185,610,185,535,260)
+ +R(740,195,10,90,'gap')+door(750,195,750,285,840,195)
+ +R(650,300,85,10,'gap')+door(650,310,735,310,650,395)+logd+wins()
+ +R(15,5,170,75,'furn',10)+R(0,95,50,60,'furn',6)+R(0,180,55,40,'furn',14)+R(60,255,50,40,'furn2')+R(115,255,50,40,'furn2')
+ +R(590,60,40,55,'furn',14)+R(655,125,50,45,'furn',6)+R(710,55,30,95,'shaft')
+ +R(0,310,62,430,'furn')+R(8,330,46,50,'furn2')+R(8,500,46,60,'furn2')
+ +'<line x1="140" y1="310" x2="140" y2="740" class="furn2" stroke-dasharray="6 6"/>'
+ +'<rect x="372" y="52" width="136" height="131" class="furn2" stroke-dasharray="6 6"/>'
+ +lbl(125,135,'Ванная','5,00')+lbl(290,120,'Прихожая','11,33')+lbl(660,105,'С/у 2,46')+lbl(955,215,'Спальня','13,95')
+ +lbl(850,570,'Спальня','14,05')+lbl(1100,570,'Лоджия','3,91')+lbl(380,520,'Гостиная','21,12')+lbl(104,450,'Кухня','6,00')
+ +badge(300,245,'А')+badge(560,270,'Б')+badge(692,355,'В')+'</svg>';
+document.getElementById('p1').innerHTML=s;
+
+/* Общая основа «после» */
+function after(furn){
+ var a=foot+common+R(210,0,160,300,'floor')+R(380,50,130,250,'store')+R(520,55,220,245,'wet')
+  +R(645,310,95,85,'floor')+R(645,405,380,335,'floor')+bear
+  +R(370,50,10,250,'new')+R(510,185,10,115,'new')+R(645,395,95,10,'new')+R(645,300,95,10,'new');
+ if(!furn)a+=R(520,175,220,10,'demo')+R(620,315,25,80,'demo')+R(740,312,10,80,'demo')+R(652,395,80,10,'demo');
+ a+=entry+bathd+R(250,300,120,10,'gap')+L(254,305,330,305,'slide')
+  +R(370,195,10,80,'gap')+L(375,150,375,235,'slide')
+  +R(740,205,10,80,'gap')+door(750,205,750,285,830,205)
+  +(furn?R(620,315,25,80,'gap'):'')
+  +(furn?R(740,312,10,80,'gap')+door(750,392,750,312,830,392):'')
+  +(furn?R(652,395,80,10,'gap')+door(652,405,732,405,652,485):'')
+  +(furn?R(1024,425,17,165,'floor'):R(1025,425,15,165,'demo'))+wins(true)+R(710,55,30,95,'shaft');
+ return a}
+
+/* Лист 2 */
+s=open('Схема демонтажа и возведения перегородок')+after(false)
+ +lbl(125,135,'Ванная','5,0')+lbl(290,140,'Прихожая','4,8')+lbl(446,180,'Гардеробная 3,3','',true)+lbl(630,170,'С/у','5,4')
+ +lbl(955,215,'Спальня','13,95')+lbl(835,570,'Спальня','13,1')+lbl(1100,600,'Лоджия','3,91')+'<text x="1100" y="648" text-anchor="middle" class="dim">утепляется</text>'+lbl(310,520,'Кухня-гостиная','27,1')
+ +'<text x="692" y="360" text-anchor="middle" class="dim">Тамбур</text>'
+ +'<text x="446" y="330" text-anchor="middle" class="dim">перегородка остаётся</text></svg>';
+document.getElementById('p2').innerHTML=s;
+
+/* Лист 3 */
+s=open('План расстановки мебели')+after(true)
+ /* кухня-гостиная */
+ +R(445,470,150,225,'rug',4)
+ +R(65,310,180,62,'furn')+L(125,310,125,372,'furn2')+L(185,310,185,372,'furn2')
+ +R(0,310,62,285,'furn')+R(9,390,44,56,'furn2',6)+R(9,525,44,58,'furn2')+C(20,540,6,'furn2')+C(42,540,6,'furn2')+C(20,566,6,'furn2')+C(42,566,6,'furn2')
+ +R(100,598,180,85,'furn',4)+R(80,694,220,44,'furn',4)
+ +R(112,550,44,42,'furn',8)+R(168,550,44,42,'furn',8)+R(224,550,44,42,'furn',8)
+ +R(350,455,95,240,'furn',10)+R(350,455,26,240,'furn2',8)
+ +C(505,580,35,'furn')+R(580,490,38,200,'furn')+R(612,530,5,120,'new')
+ +R(490,658,74,72,'furn',14)+R(400,310,200,30,'furn')
+ /* прихожая, гардеробная */
+ +R(335,60,35,120,'furn',4)+R(210,180,22,110,'furn')
+ +R(450,50,60,185,'furn')+L(480,50,480,235,'furn2')+R(450,238,60,60,'furn')+C(480,268,20,'furn2')+R(380,50,20,130,'furn')
+ /* санузел */
+ +R(520,55,90,120,'furn2')+C(565,115,7,'furn2')+R(640,55,40,55,'furn',14)+R(520,250,140,50,'furn')+R(565,258,50,34,'furn2',10)
+ /* спальня хозяев */
+ +R(900,50,180,205,'furn',6)+R(912,58,72,40,'furn2',8)+R(996,58,72,40,'furn2',8)
+ +R(850,50,45,45,'furn')+R(1085,50,45,45,'furn')+R(750,50,60,140,'furn')+R(860,330,260,60,'furn')
+ /* вторая спальня */
+ +R(790,405,160,205,'furn',6)+R(800,413,65,40,'furn2',8)+R(875,413,65,40,'furn2',8)
+ +R(955,405,45,45,'furn')+R(645,500,60,240,'furn')+R(740,695,140,45,'furn')
+ /* лоджия */
+ +R(1040,680,120,60,'furn')+C(1100,652,20,'furn')+R(1068,440,70,70,'furn',14)+C(1062,422,11,'plant')+C(1146,530,13,'plant')+C(1060,530,9,'plant')
+ /* ванная */
+ +R(15,5,170,75,'furn',10)+R(27,15,146,55,'furn2',22)+R(0,95,50,70,'furn',6)+R(0,180,55,40,'furn',14)+R(100,210,96,38,'furn')
+ +lbl(125,135,'Ванная','5,0')+lbl(283,125,'Прихожая','4,8')+lbl(430,190,'Гардеробная 3,3','',true)+lbl(655,195,'С/у','5,4')
+ +lbl(990,300,'Спальня 13,95')+lbl(905,650,'Спальня с лоджией','17,3')+lbl(195,440,'Кухня-гостиная','27,1')
+ +'<text x="692" y="360" text-anchor="middle" class="dim">Тамбур</text>'
+ +num(155,341,1)+num(31,480,2)+num(190,640,3)+num(190,716,4)+num(290,571,5)+num(410,575,6)+num(505,580,7)+num(599,470,8)+num(527,694,9)+num(500,325,10)
+ +num(352,120,11)+num(221,235,12)+num(480,110,13)+num(480,222,14)+num(390,70,15)
+ +num(565,85,16)+num(660,128,17)+num(690,275,18)
+ +num(990,160,19)+num(872,112,20)+num(780,120,21)+num(990,360,22)
+ +num(870,520,23)+num(977,468,24)+num(675,620,25)+num(810,717,26)+num(1100,710,27)+num(1103,475,28)
+ +num(100,42,29)+num(70,130,30)+num(75,200,31)+num(148,229,32)+'</svg>';
+document.getElementById('p3').innerHTML=s;
+})();
+</script>
+</body>
+</html>
